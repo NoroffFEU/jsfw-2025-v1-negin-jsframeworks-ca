@@ -3,7 +3,7 @@ import { getProducts } from "../api";
 import type { Product } from "../types";
 
 interface HomePageProps {
-  onViewProduct: (productId: string) => void;
+  onViewProduct: (id: string) => void;
 }
 
 export default function HomePage({ onViewProduct }: HomePageProps) {
@@ -124,7 +124,7 @@ export default function HomePage({ onViewProduct }: HomePageProps) {
                 src={product.image.url || ""}
                 className="card-img-top"
                 alt={product.image.alt || product.title}
-                style={{ height: "200px", objectFit: "cover" }}
+                style={{ height: "200px", objectFit: "contain", backgroundColor: "#f8f9fa" }}
               />
               <div className="card-body d-flex flex-column">
                 <h5 className="card-title">{product.title}</h5>
