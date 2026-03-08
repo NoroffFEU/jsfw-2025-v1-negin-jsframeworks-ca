@@ -31,5 +31,3 @@ export type Page =
   | "cart"
   | "checkout-success"
   | "contact";
-
-export type NavigateFn = (page: Page, productId?: string) => void;

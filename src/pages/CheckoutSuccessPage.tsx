@@ -1,12 +1,11 @@
 import { useEffect } from "react";
-import type { NavigateFn } from "../types";
 
 interface CheckoutSuccessPageProps {
-  navigate: NavigateFn;
+  onBackToShop: () => void;
   clearCart: () => void;
 }
 
-export default function CheckoutSuccessPage({ navigate, clearCart }: CheckoutSuccessPageProps) {
+export default function CheckoutSuccessPage({ onBackToShop, clearCart }: CheckoutSuccessPageProps) {
   useEffect(() => {
     clearCart();
   }, []);
@@ -17,7 +16,7 @@ export default function CheckoutSuccessPage({ navigate, clearCart }: CheckoutSuc
         <h4 className="alert-heading">Thank you!</h4>
         <p>Your order has been placed successfully.</p>
       </div>
-      <button type="button" className="btn btn-primary" onClick={() => navigate("home")}>
+      <button type="button" className="btn btn-primary" onClick={onBackToShop}>
         Back to shop
       </button>
     </div>

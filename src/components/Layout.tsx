@@ -1,14 +1,22 @@
 import type { ReactNode } from "react";
-import type { NavigateFn } from "../types";
 
 interface LayoutProps {
-  navigate: NavigateFn;
+  onGoHome: () => void;
+  onGoCart: () => void;
+  onGoContact: () => void;
   itemCount: number;
   toastMessage: string | null;
   children: ReactNode;
 }
 
-export default function Layout({ navigate, itemCount, toastMessage, children }: LayoutProps) {
+export default function Layout({
+  onGoHome,
+  onGoCart,
+  onGoContact,
+  itemCount,
+  toastMessage,
+  children,
+}: LayoutProps) {
   return (
     <div className="d-flex flex-column min-vh-100">
       {toastMessage && (
@@ -26,7 +34,7 @@ export default function Layout({ navigate, itemCount, toastMessage, children }: 
           <button
             type="button"
             className="navbar-brand btn btn-link text-decoration-none p-0 border-0 bg-transparent"
-            onClick={() => navigate("home")}
+            onClick={onGoHome}
           >
             Online Shop
           </button>
@@ -47,7 +55,7 @@ export default function Layout({ navigate, itemCount, toastMessage, children }: 
                 <button
                   type="button"
                   className="nav-link btn btn-link border-0 bg-transparent"
-                  onClick={() => navigate("home")}
+                  onClick={onGoHome}
                 >
                   Home
                 </button>
@@ -56,7 +64,7 @@ export default function Layout({ navigate, itemCount, toastMessage, children }: 
                 <button
                   type="button"
                   className="nav-link btn btn-link border-0 bg-transparent"
-                  onClick={() => navigate("cart")}
+                  onClick={onGoCart}
                 >
                   Cart {itemCount > 0 && <span className="badge bg-primary">{itemCount}</span>}
                 </button>
@@ -65,7 +73,7 @@ export default function Layout({ navigate, itemCount, toastMessage, children }: 
                 <button
                   type="button"
                   className="nav-link btn btn-link border-0 bg-transparent"
-                  onClick={() => navigate("contact")}
+                  onClick={onGoContact}
                 >
                   Contact
                 </button>

@@ -1,16 +1,22 @@
 import { useState, useEffect } from "react";
 import { getProduct } from "../api";
 import type { Product } from "../types";
-import type { NavigateFn } from "../types";
 
 interface ProductPageProps {
   productId: string;
-  navigate: NavigateFn;
+  onBackHome: () => void;
+  onGoCart: () => void;
   addItem: (product: Product, quantity?: number) => void;
   showToast: (message: string) => void;
 }
 
-export default function ProductPage({ productId, navigate, addItem, showToast }: ProductPageProps) {
+export default function ProductPage({
+  productId,
+  onBackHome,
+  onGoCart,
+  addItem,
+  showToast,
+}: ProductPageProps) {
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +39,7 @@ export default function ProductPage({ productId, navigate, addItem, showToast }:
     if (product) {
       addItem(product);
       showToast("Added to cart");
-      navigate("cart");
+      onGoCart();
     }
   };
 
@@ -45,7 +51,7 @@ export default function ProductPage({ productId, navigate, addItem, showToast }:
     return (
       <div className="text-center py-5">
         <p className={error ? "text-danger" : ""}>{error || "Product not found."}</p>
-        <button type="button" className="btn btn-primary" onClick={() => navigate("home")}>
+        <button type="button" className="btn btn-primary" onClick={onBackHome}>
           Back to home
         </button>
       </div>

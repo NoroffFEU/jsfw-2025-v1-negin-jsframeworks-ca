@@ -5,7 +5,7 @@ import ProductPage from "./pages/ProductPage";
 import CartPage from "./pages/CartPage";
 import CheckoutSuccessPage from "./pages/CheckoutSuccessPage";
 import ContactPage from "./pages/ContactPage";
-import type { CartItem, NavigateFn, Page, Product } from "./types";
+import type { CartItem, Page, Product } from "./types";
 
 function App() {
   const [page, setPage] = useState<Page>("home");
@@ -18,9 +18,13 @@ function App() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  const navigate: NavigateFn = (p, id) => {
-    setPage(p);
-    if (p === "product" && id) setProductId(id);
+  const goHome = () => setPage("home");
+  const goCart = () => setPage("cart");
+  const goContact = () => setPage("contact");
+  const goCheckoutSuccess = () => setPage("checkout-success");
+  const openProduct = (id: string) => {
+    setProductId(id);
+    setPage("product");
   };
 
   const addItem = (product: Product, quantity = 1) => {
@@ -55,12 +59,13 @@ function App() {
 
   let content;
   if (page === "home") {
-    content = <HomePage navigate={navigate} />;
+    content = <HomePage onViewProduct={openProduct} />;
   } else if (page === "product") {
     content = (
       <ProductPage
         productId={productId}
-        navigate={navigate}
+        onBackHome={goHome}
+        onGoCart={goCart}
         addItem={addItem}
         showToast={showToast}
       />
@@ -68,7 +73,8 @@ function App() {
   } else if (page === "cart") {
     content = (
       <CartPage
-        navigate={navigate}
+        onContinueShopping={goHome}
+        onCheckout={goCheckoutSuccess}
         items={cartItems}
         removeItem={removeItem}
         updateQuantity={updateQuantity}
@@ -76,15 +82,21 @@ function App() {
       />
     );
   } else if (page === "checkout-success") {
-    content = <CheckoutSuccessPage navigate={navigate} clearCart={clearCart} />;
+    content = <CheckoutSuccessPage onBackToShop={goHome} clearCart={clearCart} />;
   } else if (page === "contact") {
     content = <ContactPage />;
   } else {
-    content = <HomePage navigate={navigate} />;
+    content = <HomePage onViewProduct={openProduct} />;
   }
 
   return (
-    <Layout navigate={navigate} itemCount={itemCount} toastMessage={toastMessage}>
+    <Layout
+      onGoHome={goHome}
+      onGoCart={goCart}
+      onGoContact={goContact}
+      itemCount={itemCount}
+      toastMessage={toastMessage}
+    >
       {content}
     </Layout>
   );

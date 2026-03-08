@@ -1,8 +1,8 @@
 import type { CartItem } from "../types";
-import type { NavigateFn } from "../types";
 
 interface CartPageProps {
-  navigate: NavigateFn;
+  onContinueShopping: () => void;
+  onCheckout: () => void;
   items: CartItem[];
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
@@ -10,7 +10,8 @@ interface CartPageProps {
 }
 
 export default function CartPage({
-  navigate,
+  onContinueShopping,
+  onCheckout,
   items,
   removeItem,
   updateQuantity,
@@ -22,10 +23,6 @@ export default function CartPage({
     0
   );
 
-  const handleCheckout = () => {
-    navigate("checkout-success");
-  };
-
   const handleRemove = (id: string) => {
     removeItem(id);
     showToast("Item removed from cart");
@@ -35,7 +32,7 @@ export default function CartPage({
     return (
       <div className="text-center py-5">
         <h4>Your cart is empty</h4>
-        <button type="button" className="btn btn-primary mt-3" onClick={() => navigate("home")}>
+        <button type="button" className="btn btn-primary mt-3" onClick={onContinueShopping}>
           Continue shopping
         </button>
       </div>
@@ -145,12 +142,12 @@ export default function CartPage({
         </table>
       </div>
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 mt-4">
-        <button type="button" className="btn btn-outline-primary" onClick={() => navigate("home")}>
+        <button type="button" className="btn btn-outline-primary" onClick={onContinueShopping}>
           Continue shopping
         </button>
         <div className="d-flex flex-column flex-sm-row align-items-center gap-2">
           <strong>Total: ${total.toFixed(2)}</strong>
-          <button className="btn btn-primary" onClick={handleCheckout}>
+          <button className="btn btn-primary" onClick={onCheckout}>
             Checkout
           </button>
         </div>

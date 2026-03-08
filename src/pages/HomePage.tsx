@@ -1,13 +1,12 @@
 import { useState, useEffect } from "react";
 import { getProducts } from "../api";
 import type { Product } from "../types";
-import type { NavigateFn } from "../types";
 
 interface HomePageProps {
-  navigate: NavigateFn;
+  onViewProduct: (productId: string) => void;
 }
 
-export default function HomePage({ navigate }: HomePageProps) {
+export default function HomePage({ onViewProduct }: HomePageProps) {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -154,7 +153,7 @@ export default function HomePage({ navigate }: HomePageProps) {
                 <button
                   type="button"
                   className="btn btn-primary mt-2"
-                  onClick={() => navigate("product", product.id)}
+                  onClick={() => onViewProduct(product.id)}
                 >
                   View details
                 </button>
