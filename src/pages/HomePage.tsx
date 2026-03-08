@@ -1,12 +1,10 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { getProducts } from "../api";
 import type { Product } from "../types";
 
-interface HomePageProps {
-  onViewProduct: (id: string) => void;
-}
-
-export default function HomePage({ onViewProduct }: HomePageProps) {
+export default function HomePage() {
+  const navigate = useNavigate();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -84,6 +82,7 @@ export default function HomePage({ onViewProduct }: HomePageProps) {
           <label className="form-label">Sort by</label>
           <select
             className="form-select"
+            style={{ fontSize: "1.1rem", padding: "0.6rem" }}
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >
@@ -153,7 +152,7 @@ export default function HomePage({ onViewProduct }: HomePageProps) {
                 <button
                   type="button"
                   className="btn btn-primary mt-2"
-                  onClick={() => onViewProduct(product.id)}
+                  onClick={() => navigate(`/product/${product.id}`)}
                 >
                   View details
                 </button>

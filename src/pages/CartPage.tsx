@@ -1,8 +1,7 @@
+import { useNavigate } from "react-router-dom";
 import type { CartItem } from "../types";
 
 interface CartPageProps {
-  onContinueShopping: () => void;
-  onCheckout: () => void;
   items: CartItem[];
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
@@ -10,13 +9,12 @@ interface CartPageProps {
 }
 
 export default function CartPage({
-  onContinueShopping,
-  onCheckout,
   items,
   removeItem,
   updateQuantity,
   showToast,
 }: CartPageProps) {
+  const navigate = useNavigate();
 
   const total = items.reduce(
     (sum, i) => sum + i.product.discountedPrice * i.quantity,
@@ -32,7 +30,7 @@ export default function CartPage({
     return (
       <div className="text-center py-5">
         <h4>Your cart is empty</h4>
-        <button type="button" className="btn btn-primary mt-3" onClick={onContinueShopping}>
+        <button type="button" className="btn btn-primary mt-3" onClick={() => navigate("/")}>
           Continue shopping
         </button>
       </div>
@@ -142,12 +140,12 @@ export default function CartPage({
         </table>
       </div>
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 mt-4">
-        <button type="button" className="btn btn-outline-primary" onClick={onContinueShopping}>
+        <button type="button" className="btn btn-outline-primary" onClick={() => navigate("/")}>
           Continue shopping
         </button>
         <div className="d-flex flex-column flex-sm-row align-items-center gap-2">
           <strong>Total: ${total.toFixed(2)}</strong>
-          <button className="btn btn-primary" onClick={onCheckout}>
+          <button className="btn btn-primary" onClick={() => navigate("/checkout-success")}>
             Checkout
           </button>
         </div>

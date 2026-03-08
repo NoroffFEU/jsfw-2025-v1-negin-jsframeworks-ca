@@ -1,29 +1,19 @@
 import { useState } from "react";
+import { Link, NavLink, Navigate, Route, Routes } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import ProductPage from "./pages/ProductPage";
 import CartPage from "./pages/CartPage";
 import CheckoutSuccessPage from "./pages/CheckoutSuccessPage";
 import ContactPage from "./pages/ContactPage";
-import type { CartItem, Page, Product } from "./types";
+import type { CartItem, Product } from "./types";
 
 function App() {
-  const [page, setPage] = useState<Page>("home");
-  const [productId, setProductId] = useState<string>("");
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (message: string) => {
     setToastMessage(message);
     setTimeout(() => setToastMessage(null), 3000);
-  };
-
-  const goHome = () => setPage("home");
-  const goCart = () => setPage("cart");
-  const goContact = () => setPage("contact");
-  const goCheckoutSuccess = () => setPage("checkout-success");
-  const openProduct = (id: string) => {
-    setProductId(id);
-    setPage("product");
   };
 
   const addItem = (product: Product, quantity = 1) => {
@@ -56,38 +46,6 @@ function App() {
 
   const itemCount = cartItems.reduce((sum, i) => sum + i.quantity, 0);
 
-  let content;
-  if (page === "home") {
-    content = <HomePage onViewProduct={openProduct} />;
-  } else if (page === "product") {
-    content = (
-      <ProductPage
-        productId={productId}
-        onBackHome={goHome}
-        onGoCart={goCart}
-        addItem={addItem}
-        showToast={showToast}
-      />
-    );
-  } else if (page === "cart") {
-    content = (
-      <CartPage
-        onContinueShopping={goHome}
-        onCheckout={goCheckoutSuccess}
-        items={cartItems}
-        removeItem={removeItem}
-        updateQuantity={updateQuantity}
-        showToast={showToast}
-      />
-    );
-  } else if (page === "checkout-success") {
-    content = <CheckoutSuccessPage onBackToShop={goHome} clearCart={clearCart} />;
-  } else if (page === "contact") {
-    content = <ContactPage />;
-  } else {
-    content = <HomePage onViewProduct={openProduct} />;
-  }
-
   return (
     <div className="d-flex flex-column min-vh-100">
       {toastMessage && (
@@ -102,13 +60,9 @@ function App() {
       )}
       <nav className="navbar navbar-expand-lg navbar-light bg-light">
         <div className="container-fluid px-3 px-md-4">
-          <button
-            type="button"
-            className="navbar-brand btn btn-link text-decoration-none p-0 border-0 bg-transparent"
-            onClick={goHome}
-          >
+          <Link className="navbar-brand text-decoration-none" to="/">
             Online Shop
-          </button>
+          </Link>
           <button
             className="navbar-toggler"
             type="button"
@@ -123,37 +77,44 @@ function App() {
           <div className="collapse navbar-collapse" id="navbarNav">
             <ul className="navbar-nav ms-auto">
               <li className="nav-item">
-                <button
-                  type="button"
-                  className="nav-link btn btn-link border-0 bg-transparent"
-                  onClick={goHome}
-                >
+                <NavLink className="nav-link" to="/">
                   Home
-                </button>
+                </NavLink>
               </li>
               <li className="nav-item">
-                <button
-                  type="button"
-                  className="nav-link btn btn-link border-0 bg-transparent"
-                  onClick={goCart}
-                >
+                <NavLink className="nav-link" to="/cart">
                   Cart {itemCount > 0 && <span className="badge bg-primary">{itemCount}</span>}
-                </button>
+                </NavLink>
               </li>
               <li className="nav-item">
-                <button
-                  type="button"
-                  className="nav-link btn btn-link border-0 bg-transparent"
-                  onClick={goContact}
-                >
+                <NavLink className="nav-link" to="/contact">
                   Contact
-                </button>
+                </NavLink>
               </li>
             </ul>
           </div>
         </div>
       </nav>
-      <main className="container-fluid flex-grow-1 py-4 px-3 px-md-4">{content}</main>
+      <main className="container-fluid flex-grow-1 py-4 px-3 px-md-4">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/product/:id" element={<ProductPage addItem={addItem} showToast={showToast} />} />
+          <Route
+            path="/cart"
+            element={
+              <CartPage
+                items={cartItems}
+                removeItem={removeItem}
+                updateQuantity={updateQuantity}
+                showToast={showToast}
+              />
+            }
+          />
+          <Route path="/checkout-success" element={<CheckoutSuccessPage clearCart={clearCart} />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
     </div>
   );
 }

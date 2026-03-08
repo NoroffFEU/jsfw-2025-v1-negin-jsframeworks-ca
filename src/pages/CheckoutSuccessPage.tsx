@@ -1,14 +1,16 @@
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface CheckoutSuccessPageProps {
-  onBackToShop: () => void;
   clearCart: () => void;
 }
 
-export default function CheckoutSuccessPage({ onBackToShop, clearCart }: CheckoutSuccessPageProps) {
+export default function CheckoutSuccessPage({ clearCart }: CheckoutSuccessPageProps) {
+  const navigate = useNavigate();
+
   useEffect(() => {
     clearCart();
-  }, []);
+  }, [clearCart]);
 
   return (
     <div className="text-center py-5">
@@ -16,7 +18,7 @@ export default function CheckoutSuccessPage({ onBackToShop, clearCart }: Checkou
         <h4 className="alert-heading">Thank you!</h4>
         <p>Your order has been placed successfully.</p>
       </div>
-      <button type="button" className="btn btn-primary" onClick={onBackToShop}>
+      <button type="button" className="btn btn-primary" onClick={() => navigate("/")}>
         Back to shop
       </button>
     </div>

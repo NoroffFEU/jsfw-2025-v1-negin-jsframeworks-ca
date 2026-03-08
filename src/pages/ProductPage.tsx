@@ -1,28 +1,27 @@
 import { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { getProduct } from "../api";
 import type { Product } from "../types";
 
 interface ProductPageProps {
-  productId: string;
-  onBackHome: () => void;
-  onGoCart: () => void;
   addItem: (product: Product, quantity?: number) => void;
   showToast: (message: string) => void;
 }
 
-export default function ProductPage({
-  productId,
-  onBackHome,
-  onGoCart,
-  addItem,
-  showToast,
-}: ProductPageProps) {
+export default function ProductPage({ addItem, showToast }: ProductPageProps) {
+  const navigate = useNavigate();
+  const { id: productId } = useParams<{ id: string }>();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!productId) return;
+    if (!productId) {
+      setProduct(null);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
     getProduct(productId)
       .then((p) => {
         setProduct(p);
@@ -39,7 +38,7 @@ export default function ProductPage({
     if (product) {
       addItem(product);
       showToast("Added to cart");
-      onGoCart();
+      navigate("/cart");
     }
   };
 
@@ -51,7 +50,7 @@ export default function ProductPage({
     return (
       <div className="text-center py-5">
         <p className={error ? "text-danger" : ""}>{error || "Product not found."}</p>
-        <button type="button" className="btn btn-primary" onClick={onBackHome}>
+        <button type="button" className="btn btn-primary" onClick={() => navigate("/")}>
           Back to home
         </button>
       </div>
